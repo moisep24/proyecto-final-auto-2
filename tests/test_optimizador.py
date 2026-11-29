@@ -22,33 +22,33 @@ def opt(*ir):
     return [str(i) for i in resultado]
 
 
-@pendiente
+
 def test_elimina_redundante():
     assert opt(I(SET, "luz_sala", "ENCENDIDO"), I(SET, "luz_sala", "ENCENDIDO"), I(HALT)) == [
         "SET_STATE luz_sala ENCENDIDO", "HALT",
     ]
 
 
-@pendiente
+
 def test_elimina_sobrescrita():
     assert opt(I(SET, "luz_sala", "ENCENDIDO"), I(SET, "luz_sala", "APAGADO"), I(HALT)) == [
         "SET_STATE luz_sala APAGADO", "HALT",
     ]
 
 
-@pendiente
+
 def test_no_elimina_si_hay_lectura_en_medio():
     ir = [I(SET, "luz_sala", "ENCENDIDO"), I(GET, "luz_sala"), I(SET, "luz_sala", "APAGADO"), I(HALT)]
     assert opt(*ir) == [str(i) for i in ir]
 
 
-@pendiente
+
 def test_no_toca_efectos_externos():
     ir = [I(SET, "luz_sala", "ENCENDIDO"), I(NOTIFY, "hola"), I(SET, "luz_sala", "APAGADO"), I(NOTIFY, "hola"), I(HALT)]
     assert opt(*ir) == [str(i) for i in ir]
 
 
-@pendiente
+
 def test_no_cruza_etiquetas():
     ir = [
         I(SET, "luz_sala", "ENCENDIDO"),
@@ -61,7 +61,7 @@ def test_no_cruza_etiquetas():
     assert opt(*ir) == [str(i) for i in ir]
 
 
-@pendiente
+
 def test_reporta_cambios():
     _, cambios = optimizar([I(SET, "luz_sala", "ENCENDIDO"), I(SET, "luz_sala", "ENCENDIDO"), I(HALT)])
     assert len(cambios) == 1
