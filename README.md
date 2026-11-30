@@ -13,25 +13,26 @@ ENVIAR CORREO A "admin@casa.com" MENSAJE "Todo en orden"
 
 Instituto Tecnológico de Oaxaca · Ingeniería en Sistemas Computacionales · Entrega: **30 de noviembre de 2026**.
 
-## Estado del proyecto (actualizado 25 nov)
+## Estado del proyecto (actualizado 30 nov)
 
 | Etapa | Archivo | Responsable | Estado | Pruebas |
 | --- | --- | --- | --- | --- |
 | Contratos (tokens, AST, IR, dispositivos, errores) | `app/lenguaje/tokens.py`, `ast.py`, `app/ir/instrucciones.py`, ... | Pascual | ✅ Hecho | `test_contratos.py` 5/5 |
 | Lexer | `app/lenguaje/lexer.py` | Pascual | ✅ Hecho | `test_lexer.py` 10/10 |
-| **Parser y AST** | `app/lenguaje/parser.py` | **Marco1120** | ⏳ Pendiente | `test_parser.py` 0/6 |
+| **Parser y AST** | `app/lenguaje/parser.py` | **Marco1120** | ✅ Hecho | `test_parser.py` 6/6 + `test_parser_unit.py` 14/14 |
 | Tabla de símbolos | `app/semantica/tabla_simbolos.py` | Pascual | ✅ Hecho | `test_tabla_de_simbolos` 1/1 |
-| **Validador semántico** | `app/semantica/validador.py` | **JonathanRene** | ⏳ Pendiente | `test_semantica.py` 0/5 |
-| **Generador de IR** | `app/ir/generador.py` | **JonathanRene** | ⏳ Pendiente | `test_ir.py` 0/3 |
-| **Optimizador** | `app/optimizador/optimizador.py` | **Uriel-tech302** | ⏳ Pendiente | `test_optimizador.py` 0/9 |
-| **Máquina virtual** | `app/vm/maquina.py` | **Uriel-tech302** | ⏳ Pendiente | `test_vm.py` 0/6 |
+| **Validador semántico** | `app/semantica/validador.py` | **JonathanRene** | ✅ Hecho | `test_semantica.py` 5/5 |
+| **Generador de IR** | `app/ir/generador.py` | **JonathanRene** | ✅ Hecho | `test_ir.py` 3/3 |
+| **Optimizador** | `app/optimizador/optimizador.py` | **Uriel-tech302** | ✅ Hecho | `test_optimizador.py` 9/9 |
+| **Máquina virtual** | `app/vm/maquina.py` | **Uriel-tech302** | ✅ Hecho | `test_vm.py` 6/6 |
 | Correo SMTP (Mailpit) | `app/vm/correo.py` | Pascual | ✅ Hecho y probado con Mailpit | `test_correo.py` 2/2 |
 | API REST + SQLite | `app/api/`, `app/db/`, `app/pipeline.py` | Pascual | ✅ Hecho | `test_api.py` 5/5 |
-| **Interfaz web** | `app/static/` | **Carlosprogramacion12** | 🟡 Versión básica | prueba manual |
-| Docker Compose | `Dockerfile`, `docker-compose.yml` | Pascual / **Carlosprogramacion12** prueba | 🟡 Archivo validado, falta correrlo | `docker compose up --build` |
+| **Interfaz web** | `app/static/` | **Carlosprogramacion12** | ✅ Hecho | prueba manual + Docker |
+| Docker Compose | `Dockerfile`, `docker-compose.yml` | Pascual / **Carlosprogramacion12** | ✅ Probado y funcionando | `docker compose up --build` |
 | CI (GitHub Actions) | `.github/workflows/pruebas.yml` | Pascual | ✅ Hecho | corre `pytest` en cada PR |
-| Escenarios obligatorios | `tests/test_escenarios.py` | Todos | ⏳ Se activan al terminar todo | 1/12 + correo en Mailpit |
+| Escenarios obligatorios | `tests/test_escenarios.py` | Todos | ✅ Hecho | 12/12 + correo en Mailpit |
 
+**Total: 78/78 pruebas pasando (`pytest`).**
 Para ver el estado real en cualquier momento: `pytest`. Lo que sale como `xfailed` es lo que falta.
 
 ## Qué le toca a cada quien
