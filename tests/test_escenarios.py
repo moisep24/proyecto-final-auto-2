@@ -1,10 +1,7 @@
 """Las 13 pruebas funcionales obligatorias (sección 16 del documento), de punta a punta
-a través de la API. Se activan solas cuando todas las etapas estén implementadas;
-entonces quiten el @integracion."""
+a través de la API."""
 
 import pytest
-
-from tests.conftest import integracion
 
 
 def ejecutar(cliente, codigo):
@@ -15,7 +12,6 @@ def estado(r, ident):
     return next(d["estado"] for d in r["dispositivos"] if d["id"] == ident)
 
 
-@integracion
 @pytest.mark.parametrize(
     "codigo, dispositivo, esperado",
     [
@@ -32,26 +28,22 @@ def test_cambios_de_estado(cliente, codigo, dispositivo, esperado):
     assert estado(r, dispositivo) == esperado
 
 
-@integracion
 def test_consultar(cliente):
     r = ejecutar(cliente, "CONSULTAR luz_sala")
     assert r["exito"] and "APAGADO" in r["resultados"][0]["mensaje"]
 
 
-@integracion
 def test_listar(cliente):
     r = ejecutar(cliente, "LISTAR DISPOSITIVOS")
     assert r["exito"] and r["resultados"][0]["tipo"] == "lista"
 
 
-@integracion
 def test_notificar(cliente):
     r = ejecutar(cliente, 'NOTIFICAR "Prueba"')
     assert r["exito"]
     assert cliente.get("/api/notificaciones").json()[0]["mensaje"] == "Prueba"
 
 
-@integracion
 @pytest.mark.parametrize(
     "codigo, fase",
     [
