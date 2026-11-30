@@ -13,26 +13,26 @@ def p(codigo):
     return parsear(analizar(codigo))
 
 
-@pendiente
+
 def test_comando_de_control():
     prog = p("APAGAR luz_sala")
     assert prog.instrucciones == [ast.Comando("APAGAR", "luz_sala", linea=1)]
 
 
-@pendiente
+
 def test_listar_y_consultar():
     prog = p("LISTAR DISPOSITIVOS\nCONSULTAR alarma1")
     assert isinstance(prog.instrucciones[0], ast.Listar)
     assert prog.instrucciones[1] == ast.Consultar("alarma1", linea=2)
 
 
-@pendiente
+
 def test_enviar_correo():
     prog = p('ENVIAR CORREO A "admin@casa.com" MENSAJE "Hola"')
     assert prog.instrucciones[0] == ast.EnviarCorreo("admin@casa.com", "Hola", linea=1)
 
 
-@pendiente
+
 def test_condicional():
     prog = p("SI luz_sala == ENCENDIDO ENTONCES APAGAR luz_sala")
     c = prog.instrucciones[0]
@@ -42,13 +42,13 @@ def test_condicional():
     assert c.entonces.operacion == "APAGAR"
 
 
-@pendiente
+
 def test_error_falta_identificador():
     with pytest.raises(ErrorSintactico):
         p("ENCENDER")
 
 
-@pendiente
+
 def test_error_listar_sin_dispositivos():
     with pytest.raises(ErrorSintactico):
         p("LISTAR")
