@@ -1,10 +1,9 @@
-"""Pruebas del generador de IR (Integrante 3)."""
+"""Pruebas del generador de IR (JonathanRene)."""
 
 from app.ir.generador import generar
 from app.lenguaje import ast
 from app.semantica.dispositivos import DISPOSITIVOS_INICIALES
 from app.semantica.tabla_simbolos import TablaSimbolos
-from tests.conftest import pendiente
 
 
 def ir_de(*instrucciones):
@@ -12,7 +11,6 @@ def ir_de(*instrucciones):
     return [str(i) for i in generar(ast.Programa(list(instrucciones)), tabla)]
 
 
-@pendiente
 def test_comandos_simples():
     assert ir_de(
         ast.Comando("ENCENDER", "luz_sala"),
@@ -28,7 +26,6 @@ def test_comandos_simples():
     ]
 
 
-@pendiente
 def test_condicional():
     cond = ast.Condicional(ast.Comparacion("luz_sala", "==", "ENCENDIDO"), ast.Comando("APAGAR", "luz_sala"))
     assert ir_de(cond) == [
@@ -40,7 +37,6 @@ def test_condicional():
     ]
 
 
-@pendiente
 def test_notificar_y_correo():
     assert ir_de(ast.Notificar("Prueba"), ast.EnviarCorreo("a@b.com", "Hola")) == [
         'NOTIFY "Prueba"',
