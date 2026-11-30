@@ -1,6 +1,7 @@
 # Máquina virtual
 
-> Responsable: Uriel-tech302
+> **Responsable:** Uriel Espinoza de la Rosa (`Uriel-tech302`)  
+> **Número de control:** 22161681
 
 La máquina virtual (`app/vm/maquina.py`, clase `MaquinaVirtual`) ejecuta la lista de instrucciones intermedias (`InstrIR`) que produce el generador de IR, ya optimizada.
 
@@ -56,8 +57,32 @@ Se envía por SMTP a Mailpit (`mailpit:1025` en Docker). Los correos se ven en h
 
 ## Evidencia
 
-`pytest tests/test_vm.py -v` en la rama `feature/uriel-vm`:
+Salida de `python -m pytest tests/test_optimizador.py tests/test_vm.py -v` con todo integrado en `develop`:
 
+```text
+collected 15 items
+
+tests/test_optimizador.py::test_elimina_redundante PASSED                      [  6%]
+tests/test_optimizador.py::test_elimina_sobrescrita PASSED                     [ 13%]
+tests/test_optimizador.py::test_no_elimina_si_hay_lectura_en_medio PASSED      [ 20%]
+tests/test_optimizador.py::test_no_toca_efectos_externos PASSED                [ 26%]
+tests/test_optimizador.py::test_no_cruza_etiquetas PASSED                      [ 33%]
+tests/test_optimizador.py::test_reporta_cambios PASSED                         [ 40%]
+tests/test_optimizador.py::test_optimizacion_conserva_el_resultado[ir0] PASSED [ 46%]
+tests/test_optimizador.py::test_optimizacion_conserva_el_resultado[ir1] PASSED [ 53%]
+tests/test_optimizador.py::test_optimizacion_conserva_el_resultado[ir2] PASSED [ 60%]
+tests/test_vm.py::test_set_state PASSED                                        [ 66%]
+tests/test_vm.py::test_get_state_produce_resultado PASSED                      [ 73%]
+tests/test_vm.py::test_condicional_falso_salta PASSED                          [ 80%]
+tests/test_vm.py::test_condicional_verdadero_ejecuta PASSED                    [ 86%]
+tests/test_vm.py::test_notificar_y_correo PASSED                               [ 93%]
+tests/test_vm.py::test_estado_invalido PASSED                                  [ 100%]
+
+============================== 15 passed in 0.22s ==============================
 ```
-6 passed
-```
+
+### Evidencia en la interfaz web
+
+Ejecución completa en la aplicación web mostrando el cambio de estado de los dispositivos, las notificaciones generadas y la salida de las etapas:
+
+![Ejecución en la máquina virtual](img/ejecucion_vm.png)

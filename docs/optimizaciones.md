@@ -1,10 +1,11 @@
 # Optimizaciones
 
-> Responsable: Uriel-tech302
+> **Responsable:** Uriel Espinoza de la Rosa (`Uriel-tech302`)  
+> **Número de control:** 22161681
 
 ## 1. Eliminación de instrucciones redundantes
 
-```
+```text
 SET_STATE luz_sala ENCENDIDO
 SET_STATE luz_sala ENCENDIDO   →   SET_STATE luz_sala ENCENDIDO
 ```
@@ -13,7 +14,7 @@ SET_STATE luz_sala ENCENDIDO   →   SET_STATE luz_sala ENCENDIDO
 
 ## 2. Eliminación de asignaciones sobrescritas
 
-```
+```text
 SET_STATE luz_sala ENCENDIDO   →   SET_STATE luz_sala APAGADO
 SET_STATE luz_sala APAGADO
 ```
@@ -29,10 +30,32 @@ SET_STATE luz_sala APAGADO
 
 ## Evidencia
 
-`pytest tests/test_optimizador.py -v` en la rama `feature/uriel-optimizador`:
+Salida de `python -m pytest tests/test_optimizador.py tests/test_vm.py -v` con todo integrado en `develop` (9 pruebas del optimizador + 6 de la máquina virtual, incluidas las 3 de equivalencia semántica):
 
-```
-6 passed, 3 xfailed
+```text
+collected 15 items
+
+tests/test_optimizador.py::test_elimina_redundante PASSED                      [  6%]
+tests/test_optimizador.py::test_elimina_sobrescrita PASSED                     [ 13%]
+tests/test_optimizador.py::test_no_elimina_si_hay_lectura_en_medio PASSED      [ 20%]
+tests/test_optimizador.py::test_no_toca_efectos_externos PASSED                [ 26%]
+tests/test_optimizador.py::test_no_cruza_etiquetas PASSED                      [ 33%]
+tests/test_optimizador.py::test_reporta_cambios PASSED                         [ 40%]
+tests/test_optimizador.py::test_optimizacion_conserva_el_resultado[ir0] PASSED [ 46%]
+tests/test_optimizador.py::test_optimizacion_conserva_el_resultado[ir1] PASSED [ 53%]
+tests/test_optimizador.py::test_optimizacion_conserva_el_resultado[ir2] PASSED [ 60%]
+tests/test_vm.py::test_set_state PASSED                                        [ 66%]
+tests/test_vm.py::test_get_state_produce_resultado PASSED                      [ 73%]
+tests/test_vm.py::test_condicional_falso_salta PASSED                          [ 80%]
+tests/test_vm.py::test_condicional_verdadero_ejecuta PASSED                    [ 86%]
+tests/test_vm.py::test_notificar_y_correo PASSED                               [ 93%]
+tests/test_vm.py::test_estado_invalido PASSED                                  [100%]
+
+============================== 15 passed in 0.22s ==============================
 ```
 
-Las 6 pruebas propias del optimizador pasan. Las 3 de `test_optimizacion_conserva_el_resultado` quedan en `xfail` en esa rama porque usan la máquina virtual, que todavía no está en `develop` (está en `feature/uriel-vm`, pendiente de merge). Con la VM presente, esas 3 también pasan y el IR original y el optimizado dejan los mismos estados finales y los mismos efectos.
+### Evidencia en la interfaz web
+
+Prueba ejecutada con el botón **Solo analizar** enviando `ENCENDER luz_sala` dos veces seguidas, donde el optimizador elimina la instrucción redundante y reporta el cambio:
+
+![IR optimizado eliminando instrucción redundante](img/ir_optimizado.png)
