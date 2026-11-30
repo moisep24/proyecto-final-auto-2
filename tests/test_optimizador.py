@@ -75,7 +75,7 @@ CASOS_EQUIVALENCIA = [
 ]
 
 
-@pendiente
+
 @pytest.mark.parametrize("ir", CASOS_EQUIVALENCIA)
 def test_optimizacion_conserva_el_resultado(ir):
     """Ejecuta el IR original y el optimizado y compara estados y efectos."""
