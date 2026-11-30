@@ -177,3 +177,18 @@ Sus principales beneficios son:
 - Permite generar código intermedio.
 - Simplifica el procesamiento de las instrucciones.
 - Facilita la representación visual del programa.
+
+## Resumen de nodos del AST
+
+La siguiente tabla presenta los nodos principales que conforman el árbol sintáctico abstracto:
+
+| Nodo | Campos | Instrucción |
+|---|---|---|
+| Programa | instrucciones | Todo el código |
+| Comando | operacion, dispositivo | ENCENDER luz_sala |
+| Consultar | dispositivo | CONSULTAR luz_sala |
+| Listar | — | LISTAR DISPOSITIVOS |
+| Notificar | mensaje | NOTIFICAR "x" |
+| EnviarCorreo | destinatario, mensaje | ENVIAR CORREO A "a@b.c" MENSAJE "x" |
+| Condicional | condicion, entonces | SI ... ENTONCES ... |
+| Comparacion | dispositivo, operador, valor | luz_sala == ENCENDIDO |

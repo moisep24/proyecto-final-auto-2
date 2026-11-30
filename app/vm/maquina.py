@@ -1,4 +1,4 @@
-"""Máquina virtual que ejecuta el IR.  RESPONSABLE: Integrante 4   RAMA: feature/executor
+"""Máquina virtual que ejecuta el IR.  RESPONSABLE: Uriel-tech302   RAMA: feature/executor
 
 Recorre la lista de InstrIR con un contador de programa (pc) y un registro `flag`.
 
@@ -39,4 +39,102 @@ class MaquinaVirtual:
         self.servicios = servicios
 
     def ejecutar(self, ir: list[InstrIR]) -> list[dict]:
-        raise NotImplementedError("Máquina virtual pendiente (Integrante 4)")
+        resultados: list[dict] = []
+        # Tabla etiqueta -> posición, para que JUMP_IF_FALSE salte en O(1).
+        etiquetas = {i.args[0]: pos for pos, i in enumerate(ir) if i.op == OpIR.LABEL}
+        pc = 0
+        flag = False
+        pasos = 0
+        while pc < len(ir):
+            pasos += 1
+            if pasos > 10_000:
+                raise ErrorEjecucion("Bucle infinito: demasiadas instrucciones ejecutadas")
+            instr = ir[pc]
+            op, args, linea = instr.op, instr.args, instr.linea
+
+            if op == OpIR.HALT:
+                return resultados
+
+            if op == OpIR.LABEL:
+                pc += 1
+                continue
+
+            if op == OpIR.SET_STATE:
+                disp, estado = args
+                try:
+                    validos = self.tabla.estados_validos(disp)
+                except (KeyError, ValueError) as e:
+                    raise ErrorEjecucion(f"El dispositivo '{disp}' no existe") from e
+                if estado not in validos:
+                    raise ErrorEjecucion(
+                        f"Estado '{estado}' no válido para '{disp}' (válidos: {', '.join(validos)})"
+                    )
+                self.tabla.actualizar_estado(disp, estado)
+                resultados.append({"tipo": "estado", "mensaje": f"{disp} está {estado}", "linea": linea})
+                pc += 1
+                continue
+
+            if op == OpIR.GET_STATE:
+                disp = args[0]
+                try:
+                    estado = self.tabla.estado(disp)
+                except KeyError as e:
+                    raise ErrorEjecucion(f"El dispositivo '{disp}' no existe") from e
+                resultados.append({"tipo": "consulta", "mensaje": f"{disp} está {estado}", "linea": linea})
+                pc += 1
+                continue
+
+            if op == OpIR.COMPARE:
+                disp, operador, estado = args
+                try:
+                    actual = self.tabla.estado(disp)
+                except KeyError as e:
+                    raise ErrorEjecucion(f"El dispositivo '{disp}' no existe") from e
+                if operador == "==":
+                    flag = actual == estado
+                elif operador == "!=":
+                    flag = actual != estado
+                else:
+                    raise ErrorEjecucion(f"Operador de comparación no válido: '{operador}'")
+                pc += 1
+                continue
+
+            if op == OpIR.JUMP_IF_FALSE:
+                etiqueta = args[0]
+                if etiqueta not in etiquetas:
+                    raise ErrorEjecucion(f"Etiqueta no encontrada: '{etiqueta}'")
+                pc = etiquetas[etiqueta] if not flag else pc + 1
+                continue
+
+            if op == OpIR.LIST:
+                datos = self.tabla.a_lista()
+                resultados.append(
+                    {"tipo": "lista", "mensaje": ", ".join(f"{d['id']} está {d['estado']}" for d in datos), "datos": datos, "linea": linea}
+                )
+                pc += 1
+                continue
+
+            if op == OpIR.NOTIFY:
+                mensaje = args[0]
+                try:
+                    self.servicios.notificar(mensaje)
+                except ErrorEjecucion:
+                    raise
+                except Exception as e:
+                    raise ErrorEjecucion(f"No se pudo notificar: {e}") from e
+                resultados.append({"tipo": "notificacion", "mensaje": mensaje, "linea": linea})
+                pc += 1
+                continue
+
+            if op == OpIR.SEND_EMAIL:
+                destinatario, mensaje = args
+                # enviar_correo ya lanza ErrorEjecucion si falla el SMTP; se deja pasar.
+                self.servicios.enviar_correo(destinatario, mensaje)
+                resultados.append(
+                    {"tipo": "correo", "mensaje": f"Correo enviado a {destinatario}: {mensaje}", "linea": linea}
+                )
+                pc += 1
+                continue
+
+            raise ErrorEjecucion(f"Instrucción no reconocida: {op}")
+        return resultados
